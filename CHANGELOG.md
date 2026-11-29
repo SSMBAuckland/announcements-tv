@@ -2,6 +2,10 @@
 
 All notable changes to the SSMB Announcements TV display (`index.html`) are recorded here, newest first.
 
+## 2026-11-29
+- **From the admin team (WhatsApp) — Shibir 2027 – Swaminarayan Mahamantra:**
+  - Added: 9 Apr Shibir 2027 – Day 1; 10 Apr Shibir 2027 – Day 2; 11 Apr Shibir 2027 – Day 3
+
 ## 2026-11-21
 - **From the admin team (WhatsApp) — Tulsi Vivah Utsav:**
   - Added: 21 Nov Mandap Ropan; 21 Nov Thaal, Chesta & Aarti; 21 Nov Pithi and Seriko; 21 Nov Podhaniya & Prasad Bhojan; 22 Nov Fuliku; 22 Nov Aarti and Katha; 22 Nov Raas Utsav; 22 Nov Chesta & Podhaniya; 23 Nov Aarti; 23 Nov Lagna; 23 Nov Prasad Bhojan
