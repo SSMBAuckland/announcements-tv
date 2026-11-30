@@ -2,6 +2,9 @@
 
 All notable changes to the SSMB Announcements TV display (`index.html`) are recorded here, newest first.
 
+## 2026-12-01
+- **Media clean-up:** removed 1 picture/video file of events more than 30 days past (0.1 MB): `images/2026-10-31-welcome-lalji-maharaj.jpg`. The events stay; only their picture or video setting was taken off. The files are still in the git history.
+
 ## 2026-11-30
 - **"Starts in …" for the next event:** on a day with timed events, the next one to begin gets a soft highlight and a countdown under its time ("Starts in 25 min", "Starts in 2 hr 35 min") from 3 hours before it starts. It updates every minute and hands over to "On now" when the event begins. Uses the times already in the event list; nothing new to enter.
 
