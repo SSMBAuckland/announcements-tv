@@ -217,6 +217,18 @@ body[data-art="tulsivivah"] .today .ev-name { text-shadow: 0 0 30px hsla(40, 95%
   border-radius: calc(22px * var(--u)); background: linear-gradient(90deg, var(--daily-wash-a), transparent 85%);
 }
 .ev-row.is-now + .ev-row { border-top-color: transparent; }
+/* The next event, starting within 3 hours: a soft highlight and "Starts in 25 min" under its time */
+.ev-row.is-next {
+  margin: 0 calc(-18px * var(--u)); padding-left: calc(18px * var(--u)); padding-right: calc(18px * var(--u));
+  border-radius: calc(22px * var(--u)); background: linear-gradient(90deg, rgba(255,255,255,.07), transparent 85%);
+  box-shadow: inset 3px 0 0 var(--accent-2);
+}
+.ev-row.is-next + .ev-row { border-top-color: transparent; }
+.ev-soon {
+  display: block; margin-top: .3em; font-size: max(var(--min-24, 0px), .5em); line-height: 1.15; text-wrap: balance;
+  font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2);
+}
+.ev-row .ev-soon { font-size: max(var(--min-24, 0px), calc(var(--s-time) * var(--u) * .5px)); }
 .ev-when { text-align: right; }
 .ev-row .ev-time { margin-top: 0; white-space: nowrap; }
 .ev-when-note {
@@ -1985,14 +1997,27 @@ const TODAY_SIZES = {1: [140, 62, 40], 2: [116, 54, 34], 3: [100, 50, 32], 4: [8
 // Same, for one column of the two-column layout (by the number of events in that column).
 const COLUMN_SIZES = {1: [92, 52, 34], 2: [84, 50, 32], 3: [76, 46, 30], 4: [70, 44, 28], 5: [62, 40, 26]};
 
+// The next timed event today, when it starts within 3 hours: {e, mins}. Set by render().
+let nextUp = null;
+const NEXT_UP_WINDOW = 180;
+function startsInText(mins) {
+  if (mins < 60) return 'Starts in ' + mins + ' min';
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return 'Starts in ' + h + ' hr' + (m ? ' ' + m + ' min' : '');
+}
+function soonMarkup(e) {
+  // Hours and minutes go on a second line, so the label stays inside the time column.
+  return nextUp && nextUp.e === e ? '<span class="ev-soon">' + startsInText(nextUp.mins).replace(/^Starts in (\d+ hr)/, 'Starts in<br>$1') + '</span>' : '';
+}
+
 function eventArticles(list, live) {
   return list.map((e, i) =>
-    '<article class="ev' + (live.includes(e) ? ' is-now' : '') + '">' +
+    '<article class="ev' + (live.includes(e) ? ' is-now' : '') + (nextUp && nextUp.e === e ? ' is-next' : '') + '">' +
       (showSource(list, i) ? '<div class="ev-source">' + escapeHtml(e.source) + '</div>' : '') +
       '<div class="ev-name">' + escapeHtml(e.event) + '</div>' +
       (e.intro ? '<p class="ev-intro">' + escapeHtml(e.intro) + '</p>' : '') +
       (e.time ? '<div class="ev-time">' + escapeHtml(e.time) +
-        (live.includes(e) ? '<span class="ev-live">On now</span>' : '') + '</div>' : '') +
+        (live.includes(e) ? '<span class="ev-live">On now</span>' : '') + soonMarkup(e) + '</div>' : '') +
       noteLines(e).map(n => '<div class="ev-note">' + escapeHtml(n) + '</div>').join('') +
     '</article>'
   ).join('');
@@ -2001,10 +2026,10 @@ function eventArticles(list, live) {
 function timetableRows(list, live) {
   return list.map((e, i) =>
     (showSource(list, i) ? '<div class="ev-source">' + escapeHtml(e.source) + '</div>' : '') +
-    '<article class="ev ev-row' + (live.includes(e) ? ' is-now' : '') + '">' +
+    '<article class="ev ev-row' + (live.includes(e) ? ' is-now' : '') + (nextUp && nextUp.e === e ? ' is-next' : '') + '">' +
       // "7:00 PM onwards" shows as the time with a small "onwards" beneath, keeping the time column narrow.
       '<div class="ev-when">' + (e.time ? '<div class="ev-time">' + escapeHtml(e.time.replace(/\s*onwards\s*$/i, '')) +
-        (/onwards\s*$/i.test(e.time) ? '<span class="ev-when-note">onwards</span>' : '') + '</div>' : '') + '</div>' +
+        (/onwards\s*$/i.test(e.time) ? '<span class="ev-when-note">onwards</span>' : '') + '</div>' : '') + soonMarkup(e) + '</div>' +
       '<div class="ev-what"><div class="ev-name">' + escapeHtml(e.event) +
         (live.includes(e) ? '<span class="ev-live">On now</span>' : '') + '</div>' +
         (e.intro ? '<p class="ev-intro">' + escapeHtml(e.intro) + '</p>' : '') +
@@ -2454,8 +2479,15 @@ function render() {
     key: k, dt: dateFromKey(k), events: EVENTS_BY_DAY[k]
   }));
   const festival = nextFestival(today);
-  const statuses = eventStatuses(todayEvents, aucklandMinutesNow(today));
-  const sig = [today, inCanvas() ? 'tv' : 'phone', festival ? festival.key : '', statuses.join(',')]
+  const nowMin = aucklandMinutesNow(today);
+  const statuses = eventStatuses(todayEvents, nowMin);
+  // "Starts in …" for the next timed event that hasn't begun, from 3 hours before it.
+  nextUp = null;
+  if (nowMin !== null) todayEvents.forEach((e, i) => {
+    const w = statuses[i] === '' && timeWindow(e);
+    if (w && w.start > nowMin && w.start - nowMin <= NEXT_UP_WINDOW && (!nextUp || w.start < nextUp.start)) nextUp = {e, start: w.start, mins: w.start - nowMin};
+  });
+  const sig = [today, inCanvas() ? 'tv' : 'phone', festival ? festival.key : '', statuses.join(','), nextUp ? nextUp.e.event + '@' + nextUp.mins : '']
     .concat(todayEvents.map(e => [e.event, e.time, e.note, e.source, e.intro, e.image, e.video, e.imagePos, e.imageStyle, e.backgroundVideo].join('~')))
     .concat(upcoming.map(g => g.key + ':' + g.events.map(e => [e.event, e.time, e.note, e.source].join('~')).join('|')))
     .join('||');
