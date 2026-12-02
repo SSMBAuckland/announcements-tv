@@ -2,6 +2,12 @@
 
 All notable changes to the SSMB Announcements TV display (`index.html`) are recorded here, newest first.
 
+## 2026-12-02
+- **From the admin team (WhatsApp) — Vachanamrut Jayanti:**
+  - Added: 12 Dec Vachanamrut Jayanti Sabha (Evening Sabha; Vachanamrut Summary • Dandvats); 13 Dec Sukho Mevo Abhishek (Evening Sabha; Followed by Aarti). The festival entries on 13 Dec (Vinayaki Choth, Vachanamrut Jayanti) are unchanged.
+- **Vachanamrut Jayanti** (Sat 12 – Sun 13 Dec), as the admin team asked on WhatsApp: a new `vachanamrut` theme after their poster, in deep maroon with gold times, saffron labels and cream text. The Today card's title becomes "Vachanamrut Jayanti" with "વચનામૃત જયંતી" under it (the Gujarati line only shows on screens with a Gujarati font, so it never comes out as empty boxes). The poster's picture of the Vachanamrut on its golden stand under a canopy is shown on both days (`images/2026-12-13-sukho-mevo-abhishek.jpg`; the first picture, for 12 Dec, didn't come through). The scenery: a marigold garland along the top, a faint lattice of gold line lotuses and large lotus mandalas over the field, a gold temple-arch frame round the Today card with a kalash at its peak, the Vachanamrut standing on its wooden stand under a canopy and draped with marigolds, very faintly behind the foot of the Upcoming panel, and brass diyas with flickering flames between pink lotuses along the bottom edge. Text sizes are unchanged.
+- Beside a picture, the "Also today" column now gets as much room as the programme column, so a long name such as "Vachanamrut" fits at its 44px minimum instead of being cut off.
+
 ## 2026-12-01
 - **Media clean-up:** removed 1 picture/video file of events more than 30 days past (0.1 MB): `images/2026-10-31-welcome-lalji-maharaj.jpg`. The events stay; only their picture or video setting was taken off. The files are still in the git history.
 

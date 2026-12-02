@@ -178,6 +178,28 @@ body[data-art="tulsivivah"] .today {
     0 0 70px hsla(36, 95%, 58%, .2), 0 40px 90px rgba(0,0,0,.3);
 }
 body[data-art="tulsivivah"] .today .ev-name { text-shadow: 0 0 30px hsla(40, 95%, 62%, .3), 0 3px 0 hsla(352, 70%, 18%, .6); }
+/* Vachanamrut Jayanti, after the poster: a gold and deep-maroon frame round the Today card (the temple arch round it
+   is in the scenery), a warm gold glow behind the names and a small lotus mark either side of the source label.
+   The card stays dark and the text cream (sizes unchanged). */
+body[data-art="vachanamrut"] .today {
+  border: 2px solid hsl(42, 82%, 64%);
+  box-shadow: inset 0 0 0 10px hsla(42, 85%, 62%, .06), inset 0 0 0 12px hsla(350, 62%, 30%, .9),
+    inset 0 0 0 14px hsla(42, 85%, 66%, .45), 0 0 0 6px hsla(42, 80%, 60%, .12),
+    0 0 70px hsla(38, 90%, 58%, .18), 0 40px 90px rgba(0,0,0,.3);
+}
+body[data-art="vachanamrut"] .coming { border-color: hsla(42, 80%, 64%, .45); }
+body[data-art="vachanamrut"] .today .ev-name { text-shadow: 0 0 30px hsla(42, 95%, 62%, .28), 0 3px 0 hsla(350, 70%, 14%, .65); }
+body[data-art="vachanamrut"] .today .ev-source::before,
+body[data-art="vachanamrut"] .today .ev-source::after { content: '❀'; margin: 0 .7em; color: var(--accent); }
+body[data-art="vachanamrut"] .today .ev-col .ev-source::before,
+body[data-art="vachanamrut"] .today .ev-col .ev-source::after { content: none; }
+/* A heading with its Gujarati under it (a theme's "heading" and "headingGu") */
+.today-title.has-sub { align-items: flex-end; }
+.tt-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tt-sub {
+  font-family: 'Noto Serif Gujarati', 'Noto Sans Gujarati', 'Shruti', 'Gujarati Sangam MN', 'Lohit Gujarati', 'Mukta Vaani', 'Philosopher', serif;
+  font-size: 36px; line-height: 1.2; font-weight: 700; color: var(--accent-2);
+}
 .today-title {
   flex: none; display: flex; align-items: center; gap: 26px; white-space: nowrap;
   font-size: 50px; line-height: 1; font-weight: 700; color: var(--accent);
@@ -302,6 +324,9 @@ body.tv-canvas .today.is-busy .shlok-source { margin-top: 4px; font-size: 25px; 
   mask-composite: intersect;
 }
 .today.photo-side .today-title, .today.photo-side .today-events { margin-right: calc(var(--photo-w) - 8%); }
+/* Beside a picture the two columns are narrower: the festivals get as much room as the programme, so a long name
+   ("Vachanamrut") fits at its 44px floor. */
+.today.photo-side .ev-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .today.photo-under .today-photo {
   top: 0; left: 0; right: 0; height: 60%;
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 40%, transparent 100%);
@@ -922,8 +947,10 @@ const EVENTS = [
   {"date": "4/12/2026", "event": "Utpatti Ekadashi", "progress": true, "quote": "Let Ekadashi renew our spiritual resolve and awaken deeper devotion to Bhagwan."},
   {"date": "8/12/2026", "event": "Darsha Amavasya", "progress": false, "quote": "In quiet remembrance, let the heart become still and turn towards the divine."},
   {"date": "10/12/2026", "event": "Chandra Darshan", "progress": false, "quote": "As we behold the moon, may our hearts remain fixed on the radiant form of Maharaj."},
+  {"date": "12/12/2026", "event": "Vachanamrut Jayanti Sabha", "time": "Evening Sabha", "note": "Vachanamrut Summary • Dandvats", "source": "Mandir Programme", "image": "images/2026-12-13-sukho-mevo-abhishek.jpg", "imagePos": "center 45%", "palette": {"h": 350, "s": 55, "a": 42, "b": 30}, "progress": false},
   {"date": "13/12/2026", "event": "Vinayaki Choth", "progress": false, "quote": "Begin every endeavour with faith, humility and remembrance of Bhagwan."},
   {"date": "13/12/2026", "event": "Vachanamrut Jayanti", "progress": false, "quote": "The Vachanamrut is Maharaj’s eternal guidance for the soul seeking Ekantik Dharma."},
+  {"date": "13/12/2026", "event": "Sukho Mevo Abhishek", "time": "Evening Sabha", "note": "Followed by Aarti", "source": "Mandir Programme", "image": "images/2026-12-13-sukho-mevo-abhishek.jpg", "imagePos": "center 45%", "palette": {"h": 350, "s": 55, "a": 42, "b": 30}, "progress": false},
   {"date": "17/12/2026", "event": "Durgashtami", "progress": false, "quote": "May devotion give us the strength to overcome every inner weakness."},
   {"date": "17/12/2026", "event": "Dhanurmaas Starts", "progress": false, "quote": "Use the sacred season of Dhanurmaas to increase bhajan, kirtan, niyam and remembrance."},
   {"date": "18/12/2026", "event": "Shree Hari Jayanti", "progress": false, "quote": "Today we celebrate the divine appearance of Shree Hari, whose life revealed the path of dharma and bhakti."},
@@ -1560,12 +1587,17 @@ const SPECIAL_PALETTES = {
   janmashtami: {name: 'Janmashtami',        h: 228, s: 58, a: 46, b: 196},
   lalji:      {name: 'Lalji Maharaj’s Visit', h: 208, s: 48, a: 356, b: 196, art: 'lalji'},
   // Tulsi green field, marigold times and kumkum-pink labels, for the wedding of Lalji Maharaj and Tulsibai
-  tulsivivah: {name: 'Tulsi Vivah Utsav',   h: 132, s: 46, a: 40, b: 350, art: 'tulsivivah'}
+  tulsivivah: {name: 'Tulsi Vivah Utsav',   h: 132, s: 46, a: 40, b: 350, art: 'tulsivivah'},
+  // Deep maroon field, gold times and saffron labels, after the Vachanamrut Jayanti poster. "heading" (and its
+  // Gujarati "headingGu" under it) replaces "Today at the Mandir" on the theme's days.
+  vachanamrut: {name: 'Vachanamrut Jayanti', h: 350, s: 55, a: 42, b: 30, art: 'vachanamrut',
+                heading: 'Vachanamrut Jayanti', headingGu: 'વચનામૃત જયંતી'}
 };
 /* Festivals that last several days, including days with no events of their own: every day from "from"
    to "to" (YYYY-MM-DD) gets the theme. */
 const FESTIVE_DAYS = [
-  {from: '2026-11-21', to: '2026-11-23', theme: 'tulsivivah'}   // Tulsi Vivah Utsav
+  {from: '2026-11-21', to: '2026-11-23', theme: 'tulsivivah'},  // Tulsi Vivah Utsav
+  {from: '2026-12-12', to: '2026-12-13', theme: 'vachanamrut'}  // Vachanamrut Jayanti
 ];
 
 /* Big festivals: each gets its own colour theme on the day (and its greeting, if any, as the
@@ -1670,7 +1702,7 @@ function paletteFor(key) {
   };
   const rgb = v => hslToRgb(v[0], v[1], v[2]);
   return paletteCache[key] = {
-    name: spec.name, special, vars, art: spec.art || '',
+    name: spec.name, special, vars, art: spec.art || '', heading: spec.heading || '', headingGu: spec.headingGu || '',
     colours: {
       primary: rgb(c.accent), secondary: rgb(c.accent2), bg: rgb(c.deep), panel: rgb(c.archBot),
       panel2: rgb(c.field), heading: rgb(c.archTop), headingEnd: rgb(c.archBot),
@@ -1912,7 +1944,94 @@ function tulsiKyaro() {
   });
   return svgEl(1920, 1080, 'art-back', out);
 }
+// Vachanamrut Jayanti, after the poster (deep maroon, gold line work, cream text): one petal, pointing up from (0, 0).
+function petalPath(len, w) {
+  return 'M0 0 C' + (-w) + ' ' + (-len * .35).toFixed(1) + ' ' + (-w * .55).toFixed(1) + ' ' + (-len * .8).toFixed(1) + ' 0 ' + (-len) +
+         ' C' + (w * .55).toFixed(1) + ' ' + (-len * .8).toFixed(1) + ' ' + w + ' ' + (-len * .35).toFixed(1) + ' 0 0Z';
+}
+// A lotus drawn in line (five petals and a base curve), as in the poster's background.
+function lotusLine(cx, cy, s, stroke, width) {
+  let out = '<g transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" fill="none" stroke="' + stroke + '" stroke-width="' + (width / s).toFixed(2) + '">';
+  [[-64, .62], [-32, .82], [0, 1], [32, .82], [64, .62]].forEach(([a, l]) => {
+    out += '<path d="' + petalPath(40 * l, 12 * l) + '" transform="rotate(' + a + ')"/>';
+  });
+  return out + '<path d="M-30 4 Q0 16 30 4"/></g>';
+}
+// A mandala of line petals in rings, round a small circle.
+function lotusMandala(cx, cy, r, stroke) {
+  let out = '<g fill="none" stroke="' + stroke + '" stroke-width="2">';
+  [[r * .2, 12, r * .26, r * .07], [r * .48, 20, r * .3, r * .07], [r * .74, 28, r * .26, r * .05]].forEach(([r0, n, len, w]) => {
+    for (let k = 0; k < n; k++) {
+      out += '<path d="' + petalPath(len, w) + '" transform="rotate(' + (360 / n * k + (n === 20 ? 9 : 0)).toFixed(1) + ' ' + cx + ' ' + cy + ') translate(' + cx + ' ' + (cy - r0).toFixed(1) + ')"/>';
+    }
+  });
+  return out + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .18).toFixed(1) + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" stroke-dasharray="3 9"/></g>';
+}
+// A brass diya with a small flickering flame, standing on y.
+function brassDiya(x, y, i) {
+  return '<g transform="translate(' + x + ' ' + y + ')">' +
+    '<circle cx="0" cy="-14" r="18" fill="url(#vjGlow)"/>' +
+    '<g class="flame" style="animation-delay:-' + (i * .41 % 2.2).toFixed(2) + 's"><path d="M0 -30 C5 -22 5 -15 0 -12 C-5 -15 -5 -22 0 -30Z" fill="#ffd36b"/><path d="M0 -23 C2 -19 2 -15 0 -13 C-2 -15 -2 -19 0 -23Z" fill="#fff4cf"/></g>' +
+    '<path d="M-19 -11 Q0 6 19 -11 Z" fill="#c9922f"/><path d="M-19 -11 H19" stroke="#f3d27e" stroke-width="2.5"/>' +
+    '<path d="M-5 -3 L-8 0 H8 L5 -3Z" fill="#a8741f"/><path d="M-11 -6 Q0 0 11 -6" stroke="#f6dc94" stroke-width="1.5" fill="none" opacity=".6"/></g>';
+}
+// A pink lotus flower, standing on y.
+function pinkLotus(x, y) {
+  let out = '<g transform="translate(' + x + ' ' + y + ')">';
+  [[-70, .62, '#e98aa6'], [70, .62, '#e98aa6'], [-40, .8, '#f2a9bd'], [40, .8, '#f2a9bd'], [-16, .92, '#f7c3d0'], [16, .92, '#f7c3d0'], [0, 1, '#fbd8e0']].forEach(([a, l, c]) => {
+    out += '<path d="' + petalPath(30 * l, 10 * l) + '" transform="translate(0 -4) rotate(' + a + ')" fill="' + c + '" stroke="#c9577a" stroke-width=".8"/>';
+  });
+  return out + '<path d="M-16 -2 Q0 4 16 -2" stroke="#4c8a3a" stroke-width="3" fill="none"/></g>';
+}
+// The faint gold scenery: a lattice of line lotuses and large mandalas over the field, a temple-arch frame round the
+// Today card (its peak and kalash in the gap under the header), the Vachanamrut on its wooden stand under a canopy,
+// draped with marigolds, faintly behind the foot of the Upcoming panel, and brass diyas between pink lotuses along
+// the bottom edge. The panels' text always reads first.
+function vachanamrutScene() {
+  const gold = 'rgba(246,206,128,', L = 50, R = 1307, T = 204, peak = 678;
+  let out = '<defs><radialGradient id="vjGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>' +
+            '<pattern id="vjLotus" width="180" height="150" patternUnits="userSpaceOnUse">' + lotusLine(45, 48, 1, gold + '.045)', 1.6) + lotusLine(135, 123, 1, gold + '.045)', 1.6) + '</pattern></defs>' +
+            '<rect width="1920" height="1080" fill="url(#vjLotus)"/>' +
+            lotusMandala(150, 990, 330, gold + '.06)') + lotusMandala(1820, 120, 300, gold + '.06)') + lotusMandala(1000, 640, 380, gold + '.045)');
+  // temple-arch frame round the Today card: an ogee arch with a kalash at its peak, on two pillars
+  const arch = (l, r, t) => 'M' + l + ' 1046 V' + (t + 60) + ' Q' + l + ' ' + t + ' ' + (l + 60) + ' ' + t + ' H' + (peak - 110) +
+    ' C' + (peak - 50) + ' ' + t + ' ' + (peak - 16) + ' ' + (t - 6) + ' ' + peak + ' ' + (T - 22) +
+    ' C' + (peak + 16) + ' ' + (t - 6) + ' ' + (peak + 50) + ' ' + t + ' ' + (peak + 110) + ' ' + t +
+    ' H' + (r - 60) + ' Q' + r + ' ' + t + ' ' + r + ' ' + (t + 60) + ' V1046';
+  out += '<path d="' + arch(L, R, T) + '" fill="none" stroke="' + gold + '.55)" stroke-width="2.5"/>' +
+         '<path d="' + arch(L - 8, R + 8, T - 7) + '" fill="none" stroke="' + gold + '.22)" stroke-width="1.5"/>' +
+         '<g fill="' + gold + '.7)"><path d="M' + (peak - 9) + ' ' + (T - 22) + ' Q' + (peak - 11) + ' ' + (T - 34) + ' ' + peak + ' ' + (T - 35) + ' Q' + (peak + 11) + ' ' + (T - 34) + ' ' + (peak + 9) + ' ' + (T - 22) + 'Z"/>' +
+         '<circle cx="' + peak + '" cy="' + (T - 39) + '" r="4"/></g>';
+  [L, R].forEach(x => {
+    out += '<rect x="' + (x - 7) + '" y="1036" width="14" height="10" fill="' + gold + '.45)"/><rect x="' + (x - 10) + '" y="' + (T + 64) + '" width="20" height="6" rx="2" fill="' + gold + '.35)"/>';
+  });
+  // the Vachanamrut on its wooden stand, under a canopy (chhatra), behind the foot of the Upcoming panel
+  const cx = 1592, base = 1028;
+  out += '<g opacity=".95">' +
+    // canopy with its bead fringe and finial
+    '<path d="M' + (cx - 150) + ' 560 Q' + (cx - 150) + ' 490 ' + cx + ' 482 Q' + (cx + 150) + ' 490 ' + (cx + 150) + ' 560Z" fill="' + gold + '.07)" stroke="' + gold + '.16)" stroke-width="2.5"/>' +
+    '<path d="M' + cx + ' 482 V456" stroke="' + gold + '.16)" stroke-width="4"/><circle cx="' + cx + '" cy="450" r="9" fill="' + gold + '.14)"/>';
+  for (let x = cx - 140; x <= cx + 140; x += 20) out += '<path d="M' + x + ' 560 V574" stroke="' + gold + '.12)" stroke-width="1.5"/><circle cx="' + x + '" cy="578" r="4.5" fill="' + gold + '.14)"/>';
+  // the book standing upright: spine, cover with its gold border and a mandala at the centre
+  out += '<rect x="' + (cx - 125) + '" y="610" width="250" height="330" rx="8" fill="rgba(150,20,40,.16)" stroke="' + gold + '.2)" stroke-width="3"/>' +
+    '<rect x="' + (cx - 125) + '" y="610" width="30" height="330" rx="6" fill="rgba(90,10,25,.16)"/>' +
+    '<rect x="' + (cx - 82) + '" y="628" width="190" height="294" rx="4" fill="none" stroke="' + gold + '.16)" stroke-width="2"/>' +
+    lotusMandala(cx + 13, 775, 58, gold + '.16)') +
+    '<path d="M' + (cx - 50) + ' 680 H' + (cx + 76) + ' M' + (cx - 50) + ' 870 H' + (cx + 76) + '" stroke="' + gold + '.16)" stroke-width="2"/>' +
+    '<path d="M' + (cx + 40) + ' 940 v34 l-7 -6 l-7 6 v-34Z" fill="rgba(240,180,60,.22)"/>' +
+    // wooden stand with an arched opening
+    '<path d="M' + (cx - 150) + ' 940 H' + (cx + 150) + ' V958 H' + (cx + 128) + ' V' + base + ' H' + (cx + 70) + ' Q' + (cx + 70) + ' 978 ' + cx + ' 978 Q' + (cx - 70) + ' 978 ' + (cx - 70) + ' ' + base + ' H' + (cx - 128) + ' V958 H' + (cx - 150) + 'Z" fill="rgba(150,96,44,.16)" stroke="' + gold + '.16)" stroke-width="2"/>';
+  // marigold garland draped across the stand
+  along(cx - 140, 944, cx, 990, cx + 140, 944, 18).forEach(([px, py], i) => {
+    out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + (i % 3 === 1 ? '#ffc93c' : '#f59a1b') + '" fill-opacity=".3"/>';
+  });
+  out += '</g>';
+  // brass diyas between pink lotuses along the bottom edge
+  for (let x = 120, i = 0; x < 1880; x += 140, i++) out += i % 2 ? pinkLotus(x, 1076) : brassDiya(x, 1074, i);
+  return svgEl(1920, 1080, 'art-back', out);
+}
 const FESTIVAL_ART = {
+  vachanamrut: () => vachanamrutScene() + marigoldToran(['#f59a1b', '#ffc93c', '#f59a1b', '#e8772a'], '#3f8f3a'),
   tulsivivah: () => tulsiKyaro() + weddingMandap() + marigoldToran(['#f59a1b', '#ffc93c', '#f59a1b', '#d9364a'], '#3f8f3a'),
   sharad:  () => sharadMoon() + jasmineToran() + raasDandiyas(),
   diwali:  () => marigoldToran(['#f59a1b', '#ffc93c', '#f2672c'], '#3f8f3a') + diyaRow() +
@@ -2460,6 +2579,29 @@ function showPhoto(e) {
   else if (vid.readyState >= 2) playing();
 }
 
+/* A theme's own heading (e.g. "Vachanamrut Jayanti"), with its Gujarati under it. The Gujarati line is shown only
+   where the screen has a Gujarati font: without one it would come out as empty boxes. */
+const HAS_GUJARATI_FONT = (() => {
+  try {
+    const c = document.createElement('canvas');
+    c.width = 80; c.height = 60;
+    const x = c.getContext('2d');
+    const ink = s => { x.clearRect(0, 0, 80, 60); x.font = '44px serif'; x.fillStyle = '#000'; x.fillText(s, 8, 46); return x.getImageData(0, 0, 80, 60).data.join(''); };
+    const letter = ink('વ'), missing = ink('૴'), blank = ink('');
+    return letter !== missing && letter !== blank;   // U+0AF4 is unassigned: it always shows as the missing-glyph box
+  } catch (err) { return false; }
+})();
+let shownTitle = '';
+function setTodayTitle(text, gujarati) {
+  const sub = gujarati && HAS_GUJARATI_FONT ? gujarati : '';
+  if (text + '|' + sub === shownTitle) return;
+  shownTitle = text + '|' + sub;
+  const el = $('todayTitle');
+  el.classList.toggle('has-sub', Boolean(sub));
+  el.innerHTML = sub ? '<span class="tt-stack"><span class="tt-main">' + escapeHtml(text) + '</span><span class="tt-sub" lang="gu">' + escapeHtml(sub) + '</span></span>' : escapeHtml(text);
+  state.signature = '';   // the title's height changes the room for the events
+}
+
 /* ───────── Render (called every second, and by the preview studio) ───────── */
 function render() {
   const now = aucklandNow();
@@ -2473,8 +2615,9 @@ function render() {
 
   const todayEvents = EVENTS_BY_DAY[today] || [];
   const greeting = todayEvents.map(festivalFor).find(f => f && f.greeting);
-  $('todayTitle').textContent = greeting ? greeting.greeting + '!' :
-    todayEvents.length ? 'Today at the Mandir' : 'No events listed today';
+  const palette = paletteFor(today);
+  setTodayTitle(greeting ? greeting.greeting + '!' : palette.heading ||
+    (todayEvents.length ? 'Today at the Mandir' : 'No events listed today'), greeting ? '' : palette.headingGu);
   const upcoming = EVENT_DAY_KEYS.filter(k => k > today).slice(0, MAX_UPCOMING_DAYS).map(k => ({
     key: k, dt: dateFromKey(k), events: EVENTS_BY_DAY[k]
   }));
