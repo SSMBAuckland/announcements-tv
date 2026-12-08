@@ -2,6 +2,9 @@
 
 All notable changes to the SSMB Announcements TV display (`index.html`) are recorded here, newest first.
 
+## 2026-12-09
+- **Media clean-up:** removed 2 picture/video files of events more than 30 days past (5.3 MB): `videos/2026-11-08-diwali-fireworks.mp4`, `videos/2026-11-08-diwali-fireworks.webm`. The events stay; only their picture or video setting was taken off. The files are still in the git history.
+
 ## 2026-12-08
 - **Media clean-up:** removed 1 picture/video file of events more than 30 days past (0.2 MB): `images/2026-11-07-kali-chaudash.jpg`. The events stay; only their picture or video setting was taken off. The files are still in the git history.
 
